@@ -1,1 +1,1 @@
-// これはmain.pyに手の座標を送るJavaScriptです。
+// これはmain.pyに手の座標を送るJavaScriptです。ああああ
