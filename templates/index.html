@@ -1,11 +1,80 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ミエる指文字らーにんぐ</title>
+  <link rel="stylesheet" href="../static/css/style.css">
 </head>
 <body>
-    
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-current="page">ミエる指文字らーにんぐ</a>
+      <a class="login-link" href="/login">ログイン</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="container hero-inner">
+        <div>
+          <h1 id="home-title">指文字を見て、<br>覚えて、試そう。</h1>
+          <p>五十音の練習とランダム単語テストで、指文字を学べます。</p>
+        </div>
+        <div class="kana-cards" aria-hidden="true">
+          <span>あ</span><span>い</span><span>う</span><span>え</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container home-content">
+      <section aria-labelledby="modes-title">
+        <h2 id="modes-title" class="section-title">モードを選ぶ</h2>
+        <div class="mode-grid">
+          <a class="mode-card" href="/practice">
+            <span>
+              <strong>五十音の練習</strong>
+              <span class="mode-description">手の形を見ながら、あいうえお順に練習。</span>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="mode-card mode-card-test" href="/test">
+            <span>
+              <strong>ランダム単語テスト</strong>
+              <span class="mode-description">出題された単語を指文字で表そう。</span>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-records" aria-labelledby="records-title">
+        <h2 id="records-title" class="section-title">学習記録</h2>
+        <div class="record-grid">
+          <section class="record-card">
+            <h3>連続ログイン日数</h3>
+            <p class="record-value"><strong>5</strong> 日</p>
+          </section>
+          <section class="record-card">
+            <h3>正解できた文字</h3>
+            <p class="record-value"><strong>12</strong> / 46 文字</p>
+          </section>
+          <section class="record-card record-week">
+            <h3>今週の記録</h3>
+            <ul class="week-list">
+              <li><span>月</span><span class="day-mark is-done" role="img" aria-label="学習あり">✓</span></li>
+              <li><span>火</span><span class="day-mark is-done" role="img" aria-label="学習あり">✓</span></li>
+              <li><span>水</span><span class="day-mark" role="img" aria-label="記録なし">–</span></li>
+              <li><span>木</span><span class="day-mark is-done" role="img" aria-label="学習あり">✓</span></li>
+              <li><span>金</span><span class="day-mark" role="img" aria-label="記録なし">–</span></li>
+              <li><span>土</span><span class="day-mark" role="img" aria-label="記録なし">–</span></li>
+              <li><span>日</span><span class="day-mark" role="img" aria-label="記録なし">–</span></li>
+            </ul>
+          </section>
+        </div>
+        <a class="records-link" href="/records">学習記録を詳しく見る <span aria-hidden="true">›</span></a>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
