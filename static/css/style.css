@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --ink: #153047;
+  --muted: #465e72;
+  --blue: #12669b;
+  --line: #d2e4ee;
+  --paper: #eef7fb;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid #125e89;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(900px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.login-link {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #fff1de;
+  color: #8f3d0c;
+  font-size: .875rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ホーム */
+.home-hero {
+  background: linear-gradient(125deg, #116295, #1475a6);
+  color: #fff;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding-block: clamp(30px, 5vw, 52px);
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  line-height: 1.22;
+}
+
+.home-hero p {
+  margin: 12px 0 0;
+  color: #edf8ff;
+}
+
+.kana-cards {
+  display: flex;
+  gap: 8px;
+}
+
+.kana-cards span {
+  display: grid;
+  place-items: center;
+  width: clamp(39px, 7vw, 62px);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  font-weight: 800;
+}
+
+.kana-cards span:nth-child(2) {
+  color: #196d7f;
+  transform: translateY(-6px);
+}
+
+.kana-cards span:nth-child(3) {
+  color: #23704c;
+}
+
+.kana-cards span:nth-child(4) {
+  color: #a84a12;
+  transform: translateY(-6px);
+}
+
+.home-content {
+  padding-block: 26px 42px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.mode-grid,
+.record-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.mode-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mode-card,
+.record-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 10px #1c4e6910;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 91px;
+  padding: 16px 20px;
+  border-left: 4px solid #1680ba;
+  text-decoration: none;
+}
+
+.mode-card-test {
+  border-left-color: #d9702b;
+}
+
+.mode-card:hover {
+  background: #f8fcfe;
+}
+
+.mode-description {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.mode-arrow,
+.records-link {
+  color: var(--blue);
+}
+
+.mode-arrow {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.home-records {
+  margin-top: 27px;
+  text-align: center;
+}
+
+.record-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.record-card {
+  padding: 14px 10px;
+}
+
+.record-card h3 {
+  margin: 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.record-value {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.record-value strong {
+  font-size: 1.9rem;
+  color: var(--blue);
+}
+
+.record-card:first-child .record-value strong {
+  color: #aa4b13;
+}
+
+.week-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .78rem;
+}
+
+.week-list li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.day-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ecf1f4;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.day-mark.is-done {
+  background: #237653;
+  color: #fff;
+}
+
+.records-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding-inline: 17px;
+  border: 1px solid #83b6d2;
+  border-radius: 999px;
+  background: #fff;
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .record-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .record-week {
+    grid-column: 1 / -1;
+  }
+}

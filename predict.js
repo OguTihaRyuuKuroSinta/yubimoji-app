@@ -1,0 +1,1 @@
+// これはmain.pyに手の座標を送るJavaScriptです。ああああ
