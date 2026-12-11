@@ -1,58 +1,224 @@
-#このファイルは送られた手の座標を処理するファイルです。from pathlib import Path
+from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+import logging
+import math
+import joblib
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
-from pathlib import Path
-app = FastAPI(title="指文字判定API（通信テスト）")
+from api.camera_routes import router as camera_router
 
 
-# MediaPipeで取得した1点の座標（現在の学習モデルはx, yを使用）
+app = FastAPI(title="指文字判定API")
+
+# プロジェクトのルートディレクトリ
+ROOT = Path(__file__).resolve().parent.parent
+
+# 学習済みモデルのパス
+MODEL_PATH = ROOT / "ml" / "yubimoji_model.pkl"
+
+# 判定に必要な信頼度
+CONFIDENCE_THRESHOLD = 70.0
+
+logger = logging.getLogger(__name__)
+
+# staticフォルダの配信設定
+app.mount(
+    "/static",
+    StaticFiles(directory=ROOT / "static"),
+    name="static"
+)
+
+# カメラ関連のルーターを登録
+app.include_router(camera_router)
+
+
+# 手の1点分の座標
 class Landmark(BaseModel):
     x: Annotated[float, Field(strict=True, allow_inf_nan=False)]
     y: Annotated[float, Field(strict=True, allow_inf_nan=False)]
+    z: Annotated[float, Field(strict=True, allow_inf_nan=False)]
 
 
-# 片手21点の座標。手を検出できなかった場合はnullを受け取る。
-HandLandmarks = Annotated[list[Landmark], Field(min_length=21, max_length=21)]
+# 手の座標を21点に制限する
+HandLandmarks = Annotated[
+    list[Landmark],
+    Field(min_length=21, max_length=21)
+]
 
 
+# リクエストのデータ形式
 class PredictRequest(BaseModel):
-    target: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=1)]
+
+    target: Annotated[
+        str,
+        StringConstraints(
+            strict=True,
+            strip_whitespace=True,
+            min_length=1,
+            max_length=1
+        )
+    ]
+
     landmarks: HandLandmarks | None
 
 
+# レスポンスのデータ形式
 class PredictResponse(BaseModel):
-    status: Literal["correct", "incorrect", "undetermined"]
+
+    status: Literal[
+        "correct",
+        "incorrect",
+        "undetermined"
+    ]
+
     predicted: str | None
-    mock: bool
+    confidence: float | None
+    mock: bool = False
 
 
-# 通信確認用の仮予測。後で画像認識担当の予測関数に差し替える。
-def predict_character(landmarks: list[Landmark]) -> str | None:
-    return "あ"
+# 座標の前処理
+# 画像認識担当者の計算式に合わせる
+def preprocess_landmarks(
+    landmarks: list[Landmark]
+) -> list[float]:
+
+    base_x = landmarks[0].x
+    base_y = landmarks[0].y
+    base_z = landmarks[0].z
+
+    coords = [
+        [
+            lm.x - base_x,
+            lm.y - base_y,
+            lm.z - base_z
+        ]
+        for lm in landmarks
+    ]
+
+    max_dist = max(
+        math.sqrt(x**2 + y**2 + z**2)
+        for x, y, z in coords
+    )
+
+    if max_dist == 0:
+        max_dist = 1.0
+
+    normalized = []
+
+    for x, y, z in coords:
+        normalized.extend([
+            x / max_dist,
+            y / max_dist,
+            z / max_dist
+        ])
+
+    return normalized
 
 
-# お題と手の座標を受け取り、結果をJSONで返す。
+# 学習済みモデルの読み込み
+@lru_cache(maxsize=1)
+def load_model():
+
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(MODEL_PATH)
+
+    model = joblib.load(MODEL_PATH)
+
+    # 入力する特徴量の数を確認
+    if getattr(model, "n_features_in_", 63) != 63:
+        raise ValueError(
+            "モデルの入力数が63ではありません"
+        )
+
+    return model
+
+
+# 指文字判定API
 @app.post("/api/predict", response_model=PredictResponse)
-def predict(request: PredictRequest) -> PredictResponse:
-    predicted = None
-    if request.landmarks is not None:
-        predicted = predict_character(request.landmarks)
+def predict(request: PredictRequest):
 
-    if predicted is None:
+    # 手が検出されていない場合
+    if request.landmarks is None:
+        return PredictResponse(
+            status="undetermined",
+            predicted=None,
+            confidence=None
+        )
+
+    # すべて同じ座標の場合
+    if all(
+        lm == request.landmarks[0]
+        for lm in request.landmarks
+    ):
+        return PredictResponse(
+            status="undetermined",
+            predicted=None,
+            confidence=None
+        )
+
+    try:
+
+        # 学習済みモデルを読み込む
+        model = load_model()
+
+        # 21点の座標を63個の数値に変換
+        features = preprocess_landmarks(
+            request.landmarks
+        )
+
+        # 指文字の予測
+        predicted = str(
+            model.predict([features])[0]
+        )
+
+        # 信頼度の計算
+        confidence = float(
+            model.predict_proba([features]).max()
+        ) * 100
+
+        if (
+            not math.isfinite(confidence)
+            or not 0 <= confidence <= 100
+        ):
+            raise ValueError("信頼度が不正です")
+
+    except Exception as exc:
+
+        logger.exception(
+            "指文字モデルの読み込みまたは予測に失敗しました"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="指文字モデルを使用できません"
+        ) from exc
+
+    # ローマ字のラベルにも対応
+    predicted = {
+        "a": "あ",
+        "i": "い",
+        "u": "う",
+        "e": "え",
+        "o": "お"
+    }.get(predicted, predicted)
+
+    # 正誤判定
+    if confidence < CONFIDENCE_THRESHOLD:
         status = "undetermined"
+
     elif predicted == request.target:
         status = "correct"
+
     else:
         status = "incorrect"
 
-    return PredictResponse(status=status, predicted=predicted, mock=True)
-
-
-# 同じサーバーのブラウザから送信関数を読み込めるようにする。
-@app.get("/predict.js", include_in_schema=False)
-def prediction_script():
-    script_path = Path(__file__).resolve().parent.parent / "predict.js"
-    return FileResponse(script_path, media_type="text/javascript")
+    # 判定結果を返却
+    return PredictResponse(
+        status=status,
+        predicted=predicted,
+        confidence=confidence
+    )
