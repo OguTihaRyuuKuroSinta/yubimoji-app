@@ -89,9 +89,19 @@ const recognizer = createRecognizer({
         render();
     },
 
-    onResult(result) {
-        const event = game.observe(result);
+onResult(result) {
+    console.log("現在のお題", result.prompt.target);
 
+    console.log(
+        "取得した座標数",
+        result.landmarks?.length ?? 0
+    );
+
+    console.log("FastAPIの判定結果", result.answer);
+
+    const event = game.observe(result);
+
+    console.log("進行処理の結果", event);
         // 古い通信結果は反映しない
         if (event === "stale") {
             return;
