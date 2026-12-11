@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ランダム単語テスト</title>
+</head>
+<body>
+
+    <h1>ランダム単語テスト</h1>
+
+    <p id="question"></p>
+
+    <progress id="progress" value="0" max="10"></progress>
+
+    <h2>お題：<span id="word"></span></h2>
+
+    <p>現在の文字：<span id="target"></span></p>
+    <p>認識した文字：<span id="result">―</span></p>
+    <p>連続正解数：<span id="streak">0</span></p>
+    <p id="message" role="status">カメラを開始してください。</p>
+
+    <video id="camera"
+        width="480"
+        autoplay
+        muted
+        playsinline
+        style="max-width: 100%; transform: scaleX(-1);">
+    </video>
+
+    <div>
+        <button id="start">カメラ開始</button>
+        <button id="stop">カメラ停止</button>
+        <button id="retry">もう一度やってみる</button>
+    </div>
+
+    <div>
+        <button id="previous">前の問題へ</button>
+        <button id="next">次の問題へ</button>
+    </div>
+
+    <script type="module" src="/static/js/word-test.js"></script>
+
+</body>
+</html>
