@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MediaPipe model
+hand_landmarker.task
+
+# settings.json（人によって内容が違うため共有しない）
+.vscode/settings.json
