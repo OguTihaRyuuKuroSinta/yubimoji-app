@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>指文字 座標通信テスト</title>
+
+  <style>
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f4f6f8;
+      color: #172334;
+      margin: 0;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background: white;
+      padding: 18px;
+      margin: 12px 0;
+      border: 1px solid #dce2e8;
+      border-radius: 12px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 380px;
+      aspect-ratio: 4/3;
+      background: #172334;
+      object-fit: contain;
+      transform: scaleX(-1);
+      border-radius: 8px;
+    }
+
+    button, select {
+      font: inherit;
+      padding: 8px 12px;
+      margin: 4px 4px 4px 0;
+    }
+
+    pre {
+      overflow: auto;
+      max-height: 240px;
+      background: #eff3f6;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    #result {
+      font-weight: bold;
+      font-size: 1.4rem;
+    }
+
+    .note {
+      color: #79510c;
+      background: #fff4d6;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main>
+
+    <h1>指文字 座標通信テスト</h1>
+
+    <p class="note">
+      学習済みモデルとの連携テストです。
+      信頼度70%未満は「判定できない」と表示します。
+    </p>
+
+    <section>
+
+      <label for="target">練習する文字</label>
+
+      <select id="target">
+        <option>あ</option>
+        <option>い</option>
+        <option>う</option>
+        <option>え</option>
+        <option>お</option>
+      </select>
+
+      <button id="start">
+        カメラ開始
+      </button>
+
+      <button id="stop" disabled>
+        停止
+      </button>
+
+      <p id="message" role="status">
+        カメラ開始を押してください。
+      </p>
+
+      <video
+        id="camera"
+        autoplay
+        playsinline
+        muted
+      ></video>
+
+      <canvas id="frame" hidden></canvas>
+
+    </section>
+
+    <section>
+
+      <p>
+        検出座標数：
+        <strong id="count">0</strong> / 21 点
+      </p>
+
+      <p>
+        APIの判定：
+        <span id="result" aria-live="polite">
+          —
+        </span>
+      </p>
+
+      <h2>FastAPIからの返信</h2>
+
+      <pre id="response">—</pre>
+
+      <details>
+
+        <summary>
+          送信した座標を見る
+        </summary>
+
+        <pre id="coordinates">null</pre>
+
+      </details>
+
+    </section>
+
+  </main>
+
+  <script
+    type="module"
+    src="/static/js/camera.js"
+  ></script>
+
+</body>
+
+</html>
