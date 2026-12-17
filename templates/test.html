@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ランダム単語テスト | ミエる指文字らーにんぐ</title>
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/test.css">
+  <script src="/static/js/test.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="/">ミエる指文字らーにんぐ</a>
+      <a class="btn quiz-home" href="/">ホームへ戻る</a>
+    </div>
+  </header>
+  <main>
+    <div class="quiz-hero">
+      <div class="site-container">
+        <h1>ランダム単語テスト</h1>
+        <p>出題された単語を、指文字で１文字ずつ答えよう。</p>
+      </div>
+    </div>
+
+    <div class="site-container quiz-content">
+      <section id="quiz-setup" class="quiz-card" aria-labelledby="quiz-setup-title">
+        <h2 id="quiz-setup-title" tabindex="-1">問題数を選ぶ</h2>
+        <div id="quiz-counts" class="row g-2" role="group" aria-labelledby="quiz-setup-title">
+          <div class="col-6 col-sm-3"><button type="button" class="btn quiz-count" data-count="5" aria-pressed="true"><strong>5</strong> 問</button></div>
+          <div class="col-6 col-sm-3"><button type="button" class="btn quiz-count" data-count="10" aria-pressed="false"><strong>10</strong> 問</button></div>
+          <div class="col-6 col-sm-3"><button type="button" class="btn quiz-count" data-count="20" aria-pressed="false"><strong>20</strong> 問</button></div>
+          <div class="col-6 col-sm-3"><button type="button" class="btn quiz-count" data-count="30" aria-pressed="false"><strong>30</strong> 問</button></div>
+        </div>
+        <p class="quiz-note mt-3 mb-3">１単語のすべての文字が合うと、１問正解です。</p>
+        <button type="button" class="btn quiz-primary" id="quiz-start">テストを始める</button>
+      </section>
+
+      <section id="quiz-round" class="quiz-card" aria-labelledby="quiz-question" hidden>
+        <div class="quiz-progress-row">
+          <p id="quiz-counter"></p>
+          <progress id="quiz-progress" aria-label="問題の進み具合"></progress>
+        </div>
+        <h2 id="quiz-question" class="quiz-word" tabindex="-1"></h2>
+        <ol id="quiz-letters" class="quiz-letter-list" aria-label="単語の文字"></ol>
+        <div class="row g-3 mt-1 align-items-start">
+          <div class="col-12 col-md-7">
+            <div class="quiz-video">
+              <video id="quiz-camera" autoplay muted playsinline hidden></video>
+              <div id="quiz-guide" class="quiz-guide" aria-hidden="true" hidden></div>
+              <button type="button" class="btn quiz-primary" id="quiz-camera-start">カメラを起動する</button>
+            </div>
+            <p id="quiz-camera-error" class="quiz-note mt-2 mb-0" role="status" hidden></p>
+          </div>
+          <div class="col-12 col-md-5">
+            <div class="quiz-current">
+              <h3>いま答える文字</h3>
+              <p id="quiz-target"></p>
+              <p id="quiz-feedback" class="quiz-note mb-0" role="status"></p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn btn-outline-secondary" id="quiz-skip">この単語を飛ばす</button>
+              <button type="button" class="btn quiz-primary" id="quiz-next" hidden>次の問題へ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-results" class="quiz-card quiz-results" aria-labelledby="quiz-result-title" hidden>
+        <h2 id="quiz-result-title" tabindex="-1"></h2>
+        <p id="quiz-score" class="quiz-score"></p>
+        <div id="quiz-retry-list" class="quiz-retry-list" hidden>
+          <h3>復習する単語</h3>
+          <ul id="quiz-missed"></ul>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          <button type="button" class="btn quiz-primary" id="quiz-retry">間違えた単語をもう一度</button>
+          <button type="button" class="btn btn-outline-primary" id="quiz-restart">問題数を選び直す</button>
+        </div>
+      </section>
+      <noscript><p>単語テストにはJavaScriptが必要です。</p></noscript>
+    </div>
+  </main>
+</body>
+</html>
