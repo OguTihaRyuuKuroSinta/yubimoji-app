@@ -5,9 +5,6 @@
   --blue: #12669b;
   --line: #d2e4ee;
   --paper: #eef7fb;
-  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
 }
 
 * {
@@ -16,6 +13,9 @@
 
 body {
   margin: 0;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
   line-height: 1.6;
 }
 
@@ -28,7 +28,7 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.container {
+.site-container {
   width: min(900px, calc(100% - 40px));
   margin-inline: auto;
 }
@@ -79,6 +79,7 @@ a:focus-visible {
 .home-hero h1 {
   margin: 0;
   font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 700;
   line-height: 1.22;
 }
 
@@ -124,18 +125,8 @@ a:focus-visible {
 
 .section-title {
   margin: 0 0 14px;
-  text-align: center;
   font-size: 1.3rem;
-}
-
-.mode-grid,
-.record-grid {
-  display: grid;
-  gap: 14px;
-}
-
-.mode-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-weight: 700;
 }
 
 .mode-card,
@@ -187,10 +178,6 @@ a:focus-visible {
   text-align: center;
 }
 
-.record-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
-}
-
 .record-card {
   padding: 14px 10px;
 }
@@ -212,7 +199,7 @@ a:focus-visible {
   color: var(--blue);
 }
 
-.record-card:first-child .record-value strong {
+.record-streak .record-value strong {
   color: #aa4b13;
 }
 
@@ -269,17 +256,5 @@ a:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
-  }
-
-  .mode-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .record-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .record-week {
-    grid-column: 1 / -1;
   }
 }

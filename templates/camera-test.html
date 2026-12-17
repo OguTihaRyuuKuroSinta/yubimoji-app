@@ -87,7 +87,7 @@
     </p>
 
     <section>
-
+<a class="records-link" href="/record">学習記録を詳しく見る <span aria-hidden="true">›</span></a>
       <label for="target">練習する文字</label>
 
       <select id="target">
@@ -97,6 +97,26 @@
         <option>え</option>
         <option>お</option>
       </select>
+
+      <a id="back-to-practice" href="/practice">五十音の練習へ戻る</a>
+
+      <script>
+        const practiceTarget = document.getElementById("target");
+        const backToPractice = document.getElementById("back-to-practice");
+        const selectedCharacter = new URLSearchParams(window.location.search).get("target");
+        const availableCharacters = Array.from(practiceTarget.options, option => option.value);
+
+        if (availableCharacters.includes(selectedCharacter)) {
+          practiceTarget.value = selectedCharacter;
+        }
+
+        function updateBackLink() {
+          backToPractice.href = `/practice?target=${encodeURIComponent(practiceTarget.value)}`;
+        }
+
+        practiceTarget.addEventListener("change", updateBackLink);
+        updateBackLink();
+      </script>
 
       <button id="start">
         カメラ開始
