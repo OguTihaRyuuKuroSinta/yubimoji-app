@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>五十音練習 | ミエる指文字らーにんぐ</title>
-  <link rel="stylesheet" href="../static/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../static/css/style.css">
-  <link rel="stylesheet" href="../static/css/practice.css">
-  <script src="../static/js/practice.js" defer></script>
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/practice.css">
+  <script src="/static/js/practice.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,60 +21,69 @@
     <div class="practice-hero">
       <div class="site-container">
         <h1>五十音練習</h1>
-        <p>文字を選び、カメラに向かって指文字を練習しましょう。</p>
+        <p>文字を選び、お手本を見ながらカメラで練習しましょう。</p>
       </div>
     </div>
 
     <div class="site-container practice-content py-4">
-      <div class="row g-3 align-items-start">
-        <section class="col-12 col-lg-4" aria-labelledby="choose-title">
-          <div class="practice-panel">
-            <h2 id="choose-title">文字を選ぶ</h2>
-            <div id="practice-categories" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="文字の種類"></div>
-            <div id="practice-groups" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="行"></div>
-            <div id="practice-letters" class="d-flex flex-wrap gap-2" role="group" aria-label="練習する文字"></div>
+      <div id="practice-categories" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="文字の種類"></div>
+
+      <div id="practice-layout" class="row g-3 align-items-start">
+        <section class="col-12 col-md-2" aria-labelledby="groups-title">
+          <div class="practice-panel practice-rows">
+            <h2 id="groups-title">行を選ぶ</h2>
+            <div id="practice-groups" class="d-flex flex-wrap flex-md-column gap-2" role="group" aria-labelledby="groups-title"></div>
           </div>
         </section>
 
-        <section class="col-12 col-lg-8" aria-labelledby="selected-title">
+        <section class="col-12 col-md-5 practice-list-column" aria-labelledby="practice-list-title">
           <div class="practice-panel">
-            <div class="practice-heading">
-              <h2 id="selected-title">選んだ文字</h2>
-              <p id="practice-position"></p>
+            <h2 id="practice-list-title">あ行の指文字</h2>
+            <div id="practice-letters" class="d-grid gap-2" role="group" aria-labelledby="practice-list-title"></div>
+            <div class="d-flex justify-content-between gap-2 mt-3">
+              <button id="practice-previous" class="btn btn-outline-primary" type="button">‹ 前の行</button>
+              <button id="practice-next" class="btn btn-outline-primary" type="button">次の行 ›</button>
             </div>
-            <div class="row g-3">
-              <div class="col-12 col-sm-6">
-                <h3>お手本</h3>
+          </div>
+        </section>
+
+        <section class="col-12 col-md-5 practice-work-column" aria-labelledby="selected-title">
+          <div class="practice-panel">
+            <div class="practice-workspace">
+              <div>
+                <h2 id="selected-title" tabindex="-1">選んだ文字</h2>
                 <div class="practice-example">
-                  <img id="practice-image" alt="" hidden>
-                  <p id="practice-character" aria-live="polite">あ</p>
+                  <p id="practice-character" class="practice-character" aria-live="polite">あ</p>
+                  <div class="practice-image-frame">
+                    <img id="practice-image" alt="" hidden>
+                    <p id="practice-example-note">手のお手本画像は準備中です。</p>
+                  </div>
                 </div>
-                <p id="practice-example-note" class="practice-note">手の形のお手本は準備中です。</p>
-                <p id="practice-movement" class="practice-note" hidden></p>
-              </div>
-              <div class="col-12 col-sm-6">
-                <h3>カメラ</h3>
-                <div class="practice-camera">
-                  <video id="practice-camera" autoplay muted playsinline hidden></video>
-                  <p id="practice-camera-placeholder">カメラを起動すると<br>ここに映像が表示されます。</p>
-                  <span id="practice-camera-guide" class="practice-camera-guide" aria-hidden="true" hidden></span>
+                <div id="practice-movement-panel" class="practice-movement mt-3" hidden>
+                  <h3>動きのポイント</h3>
+                  <p id="practice-movement"></p>
                 </div>
-                <p id="practice-camera-status" class="practice-note" role="status">枠の中に手全体が入るように映してください。</p>
-                <p id="practice-recognition-status" class="practice-note">正誤判定は準備中です。</p>
               </div>
+
+              <section id="practice-camera-panel" class="practice-camera-panel" aria-labelledby="practice-camera-title" hidden>
+                <h2 id="practice-camera-title" tabindex="-1">「あ」のカメラ練習</h2>
+                <div id="practice-camera-view" class="practice-camera" hidden>
+                  <video id="practice-camera" autoplay muted playsinline></video>
+                  <span class="practice-camera-guide" aria-hidden="true"></span>
+                </div>
+                <p id="practice-camera-status" class="practice-note" role="status"></p>
+                <p id="practice-recognition-status" class="practice-note" hidden>映像で手の形を確認できます。正誤判定は準備中です。</p>
+                <button id="practice-stop" class="btn btn-outline-secondary mt-2" type="button">カメラを閉じる</button>
+              </section>
             </div>
-            <div class="d-flex flex-wrap gap-2 mt-3">
-              <button id="practice-start" class="btn btn-primary practice-start" type="button">カメラで練習する</button>
-              <button id="practice-stop" class="btn btn-outline-secondary" type="button" hidden>カメラを停止</button>
-            </div>
-            <div class="d-flex justify-content-between gap-2 mt-3 pt-3 border-top">
-              <button id="practice-previous" class="btn btn-outline-primary" type="button">前の文字</button>
-              <button id="practice-next" class="btn btn-outline-primary" type="button">次の文字へ</button>
-            </div>
-            <noscript><p class="practice-note">文字の選択とカメラの操作にはJavaScriptが必要です。</p></noscript>
+
+            <button id="practice-start" class="btn btn-primary practice-start mt-3" type="button"
+                    aria-controls="practice-camera-panel" aria-expanded="false">カメラで練習する</button>
           </div>
         </section>
       </div>
+
+      <noscript><p class="practice-note">文字の選択とカメラの操作にはJavaScriptが必要です。</p></noscript>
     </div>
   </main>
 </body>

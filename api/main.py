@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 from api.camera_routes import router as camera_router
+from api.camera_routes import serve_file
 
 
 app = FastAPI(title="指文字判定API")
@@ -34,6 +35,31 @@ app.mount(
 
 # カメラ関連のルーターを登録
 app.include_router(camera_router)
+
+# ホームと各画面を配信
+@app.get("/", include_in_schema=False)
+def home():
+    return serve_file("templates/index.html", "text/html")
+
+
+@app.get("/practice", include_in_schema=False)
+def practice():
+    return serve_file("templates/practice.html", "text/html")
+
+
+@app.get("/test", include_in_schema=False)
+def word_test():
+    return serve_file("templates/test.html", "text/html")
+
+
+@app.get("/records", include_in_schema=False)
+def records():
+    return serve_file("templates/record.html", "text/html")
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return serve_file("templates/login.html", "text/html")
 
 
 # 手の1点分の座標
