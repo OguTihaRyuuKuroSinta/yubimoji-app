@@ -103,7 +103,7 @@ git merge main
 ```
 
 これをしないと、ほかの人の変更が自分のブランチに入っていないまま作業することになり、あとで Merge Conflict（同じ場所の変更がぶつかること）が起きやすくなります。
-`CONFLICT` と表示されたら、自分で無理に直さず、GitHub管理担当に連絡してください。
+`CONFLICT` と表示されたら、自分で無理に直さず、黒木に連絡してください、お願いします。
 
 ### 基本の流れ
 
@@ -119,7 +119,6 @@ git merge main
 ### 守ること
 
 - **mainへの直接pushはできません**（GitHubの設定で禁止しています）。mainへの合流は必ずPull Request経由
-- **他人のブランチを直接マージしない**。必ずmainを経由する
 - **作業前に必ず最新のmainを自分のブランチに取り込む**
 - レビューするときは「Review changes」→ **Approve** を選んで Submit review（「Close pull request」は押さない）
 - パスワードなどの秘密情報はコミットしない（このリポジトリは公開されています）
@@ -137,10 +136,10 @@ git merge main
 
 ## 担当
 
-| 担当 | ブランチ |
+| 担当 | 担当者 |
 |---|---|
-| GitHub管理・環境構築 | `kuroki/main` |
-| API連携・座標処理 | `Ryuya/〜` |
+| GitHub管理・環境構築 | `kuroki` |
+| API連携・座標処理 | `Ryuya` |
 | UI（HTML/CSS） | `Shinta` |
 | データベース | `chihaya` |
-| 手の認識・機械学習 | `ml` / `oguniiiii` |
+| 手の認識・機械学習 | `oguniiiii` |
