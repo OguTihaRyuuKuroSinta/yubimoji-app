@@ -1,7 +1,6 @@
 import { createRecognizer } from "./recognition.js";
 import { createWordProgress } from "./word-progress.js";
 
-// 現在の学習済みモデルに対応した出題単語
 const words = [
     "あい",
     "いえ",
@@ -21,51 +20,38 @@ for (let i = words.length - 1; i > 0; i--) {
     [words[i], words[j]] = [words[j], words[i]];
 }
 
-// 5回連続正解すると次の文字へ進む
-const game = createWordProgress(words, 5);
-
+// 正解判定が1秒続くと次の文字へ進む
+const game = createWordProgress(words, 1000);
 const $ = (id) => document.getElementById(id);
 
 let cameraState = "stopped";
 
-// 現在の進行状況を画面に反映する
 function render() {
     const state = game.snapshot();
+    const heldSeconds = (state.heldMs / 1000).toFixed(1);
+    const requiredSeconds = (state.requiredMs / 1000).toFixed(1);
 
-    $("question").textContent =
-        `問題 ${state.question + 1} / ${state.total}`;
-
+    $("question").textContent = `問題 ${state.question + 1} / ${state.total}`;
     $("word").textContent = state.word;
     $("target").textContent = state.target ?? "クリア";
-    $("streak").textContent =
-        `${state.streak} / ${state.required}`;
+    $("streak").textContent = `${heldSeconds} / ${requiredSeconds} 秒`;
 
     $("progress").max = state.total;
     $("progress").value = state.clearedCount;
 
     $("previous").disabled = state.question === 0;
-
-    $("next").disabled =
-        !state.wordCleared ||
-        state.question === state.total - 1;
-
+    $("next").disabled = !state.wordCleared || state.question === state.total - 1;
     $("retry").disabled = state.wordCleared;
-
-    $("start").disabled =
-        cameraState !== "stopped" || state.wordCleared;
-
+    $("start").disabled = cameraState !== "stopped" || state.wordCleared;
     $("stop").disabled = cameraState === "stopped";
 }
 
-// メッセージを更新する
 function showMessage(message) {
     $("message").textContent = message;
 }
 
-// カメラと認識処理を準備する
 const recognizer = createRecognizer({
     video: $("camera"),
-
     getPrompt: game.getPrompt,
 
     onState(state) {
@@ -73,44 +59,27 @@ const recognizer = createRecognizer({
 
         if (state === "loading") {
             showMessage("カメラを準備しています。");
-        }
-
-        if (state === "running") {
+        } else if (state === "running") {
             showMessage("手をカメラに映してください。");
-        }
-
-        if (state === "stopped") {
+        } else if (state === "stopped") {
             game.retry();
             $("result").textContent = "―";
-
             showMessage("カメラを停止しました。");
         }
 
         render();
     },
 
-onResult(result) {
-    console.log("現在のお題", result.prompt.target);
+    onResult(result) {
+        const event = game.observe(result);
 
-    console.log(
-        "取得した座標数",
-        result.landmarks?.length ?? 0
-    );
-
-    console.log("FastAPIの判定結果", result.answer);
-
-    const event = game.observe(result);
-
-    console.log("進行処理の結果", event);
-        // 古い通信結果は反映しない
+        // 問題移動や再挑戦より前の判定結果を無視する
         if (event === "stale") {
             return;
         }
 
         const state = game.snapshot();
-
-        $("result").textContent =
-            result.answer.predicted ?? "認識できません";
+        $("result").textContent = result.answer.predicted ?? "―";
 
         if (event === "word-cleared") {
             if (state.clearedCount === state.total) {
@@ -123,18 +92,20 @@ onResult(result) {
             showMessage(
                 state.needRelease
                     ? "正解！ 一度手を画面の外に出してください。"
-                    : "正解！ 次の文字へ進みます。"
+                    : "正解！ 次の文字を作ってください。"
             );
         } else if (event === "holding") {
-            showMessage("その手の形を維持してください。");
+            showMessage("その手の形をキープしてください。");
         } else if (event === "incorrect") {
-            showMessage("もう一度試してください。");
+            showMessage("お題の文字をもう一度作ってください。");
         } else if (event === "release") {
             showMessage("一度手を画面の外に出してください。");
         } else if (event === "ready") {
             showMessage("次の文字を作ってください。");
-        } else {
+        } else if (result.landmarks === null) {
             showMessage("手をカメラに映してください。");
+        } else {
+            showMessage("判定が不確実です。手の形や角度を調整してください。");
         }
 
         render();
@@ -146,51 +117,41 @@ onResult(result) {
     }
 });
 
-// カメラ開始
 $("start").addEventListener("click", () => {
     recognizer.start();
 });
 
-// カメラ停止
 $("stop").addEventListener("click", () => {
     recognizer.stop();
 });
 
-// 現在の文字を再挑戦
 $("retry").addEventListener("click", () => {
     game.retry();
-
     $("result").textContent = "―";
     showMessage("現在の文字をもう一度試してください。");
-
     render();
 });
 
-// 問題移動
 function moveQuestion(index) {
-    if (game.goTo(index)) {
-        $("result").textContent = "―";
-
-        showMessage("最初の文字から始めてください。");
-
-        render();
+    if (!game.goTo(index)) {
+        return;
     }
+
+    $("result").textContent = "―";
+    showMessage("最初の文字から始めてください。");
+    render();
 }
 
-// 前の問題
 $("previous").addEventListener("click", () => {
     moveQuestion(game.snapshot().question - 1);
 });
 
-// 次の問題
 $("next").addEventListener("click", () => {
     moveQuestion(game.snapshot().question + 1);
 });
 
-// ページ移動時にカメラを停止
 window.addEventListener("pagehide", () => {
     recognizer.stop();
 });
 
-// 初期表示
 render();

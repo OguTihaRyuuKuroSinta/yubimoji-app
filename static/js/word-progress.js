@@ -1,28 +1,27 @@
-export function createWordProgress(words, required = 5) {
-
-    // 引数の確認
+export function createWordProgress(words, requiredMs = 1000) {
     if (
         !Array.isArray(words) ||
         words.length === 0 ||
-        words.some(
-            word => typeof word !== "string" || word.length === 0
-        ) ||
-        !Number.isInteger(required) ||
-        required < 1
+        words.some((word) => typeof word !== "string" || word.length === 0) ||
+        !Number.isInteger(requiredMs) ||
+        requiredMs < 1
     ) {
-        throw new Error("単語または連続正解数が不正です。");
+        throw new Error("出題単語または正解に必要な時間が不正です。");
     }
 
     let question = 0;
     let index = 0;
-    let streak = 0;
+    let heldMs = 0;
+    let correctSince = null;
     let revision = 0;
     let needRelease = false;
-
-    // クリア済みの問題を記録
     const cleared = new Set();
 
-    // 現在の状態を取得
+    function resetHold() {
+        heldMs = 0;
+        correctSince = null;
+    }
+
     function snapshot() {
         const word = words[question];
         const chars = [...word];
@@ -34,8 +33,8 @@ export function createWordProgress(words, required = 5) {
             chars,
             index,
             target: chars[index] ?? null,
-            streak,
-            required,
+            heldMs,
+            requiredMs,
             revision,
             needRelease,
             wordCleared: index === chars.length,
@@ -43,23 +42,19 @@ export function createWordProgress(words, required = 5) {
         };
     }
 
-    // 現在判定する文字を取得する
     function getPrompt() {
-        const current = snapshot();
+        const { target } = snapshot();
 
-        return current.target === null
-            ? null
-            : {
-                target: current.target,
-                revision
-            };
+        if (target === null) {
+            return null;
+        }
+
+        return { target, revision };
     }
 
-    // FastAPIから返された判定結果を処理
     function observe({ prompt, answer, landmarks }) {
         const current = snapshot();
 
-        // 問題移動前などの古い判定結果を無視する
         if (
             !prompt ||
             prompt.revision !== revision ||
@@ -69,87 +64,61 @@ export function createWordProgress(words, required = 5) {
             return "stale";
         }
 
-        // 同じ文字が連続する場合は一度手を離す
+        // 「おおい」など、同じ文字が続くときは一度手を画面から外す
         if (needRelease) {
-            if (landmarks === null) {
-                needRelease = false;
+            if (landmarks !== null) {
+                return "release";
             }
 
-            return needRelease ? "release" : "ready";
+            needRelease = false;
+            return "ready";
         }
 
-        // 不正解・認識不能の場合は連続回数をリセット
-        if (
-            landmarks === null ||
-            answer.status !== "correct"
-        ) {
-            streak = 0;
-
-            return landmarks === null
-                ? "undetermined"
-                : answer.status;
+        if (landmarks === null || answer.status !== "correct") {
+            resetHold();
+            return landmarks === null ? "undetermined" : answer.status;
         }
 
-        // 正解回数を増やす
-        streak += 1;
+        // 今の文字で最初に正解した時点から計測する
+        const now = performance.now();
+        correctSince ??= now;
+        heldMs = now - correctSince;
 
-        if (streak < required) {
+        if (heldMs < requiredMs) {
             return "holding";
         }
 
-        // 必要な連続正解数に到達
-        const previous = current.target;
-
         index += 1;
-        streak = 0;
+        resetHold();
         revision += 1;
 
-        // 単語の全ての文字が正解した場合
         if (index === current.chars.length) {
             cleared.add(question);
-
             return "word-cleared";
         }
 
-        // 次の文字が同じ場合の重複認識防止
-        needRelease =
-            current.chars[index] === previous;
-
+        needRelease = current.chars[index] === current.target;
         return "next-character";
     }
 
-    // 現在の文字に再挑戦する
     function retry() {
-        streak = 0;
+        resetHold();
         revision += 1;
-
         return snapshot();
     }
 
-    // 問題を移動する
     function goTo(next) {
-        if (
-            !Number.isInteger(next) ||
-            next < 0 ||
-            next >= words.length
-        ) {
+        if (!Number.isInteger(next) || next < 0 || next >= words.length) {
             return false;
         }
 
         question = next;
         index = 0;
-        streak = 0;
+        resetHold();
         needRelease = false;
         revision += 1;
-
         return true;
     }
 
-    return {
-        snapshot,
-        getPrompt,
-        observe,
-        retry,
-        goTo
-    };
+    return { snapshot, getPrompt, observe, retry, goTo };
 }

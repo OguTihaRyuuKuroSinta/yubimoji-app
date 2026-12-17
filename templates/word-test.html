@@ -1,45 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ランダム単語テスト</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f0f6fc;
+            color: #172b45;
+            font-family: system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 960px;
+            margin: auto;
+            padding: 24px 16px 40px;
+        }
+
+        h1 { margin: 0 0 16px; }
+        h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+        .panel {
+            padding: 20px;
+            border: 1px solid #cbdced;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .question-panel { margin-bottom: 16px; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: 16px;
+        }
+
+        .word {
+            display: block;
+            margin-top: 8px;
+            font-size: 2.5rem;
+            font-weight: 750;
+        }
+
+        .target {
+            display: block;
+            padding: 12px;
+            border-radius: 12px;
+            background: #e8f2ff;
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 750;
+        }
+
+        progress {
+            width: 100%;
+            accent-color: #165da8;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            background: #172b45;
+            object-fit: contain;
+            transform: scaleX(-1);
+        }
+
+        .actions, nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        nav { justify-content: space-between; }
+
+        button {
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid #98b6d6;
+            border-radius: 8px;
+            background: #fff;
+            color: #172b45;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button.primary {
+            border-color: #165da8;
+            background: #165da8;
+            color: #fff;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        #message { min-height: 3em; margin-bottom: 0; }
+
+        @media (max-width: 640px) {
+            main { display: flex; flex-direction: column; }
+            .layout { grid-template-columns: minmax(0, 1fr); }
+            .current-letter { order: -1; }
+        }
+    </style>
 </head>
 <body>
+    <main>
+        <h1>ランダム単語テスト</h1>
 
-    <h1>ランダム単語テスト</h1>
+        <section class="panel question-panel" aria-label="お題と進捗">
+            <p id="question"></p>
+            <progress id="progress" value="0" max="10"
+                aria-label="クリアした問題数"></progress>
+            <h2>お題 <span id="word" class="word"></span></h2>
+        </section>
 
-    <p id="question"></p>
+        <div class="layout">
+            <section class="panel">
+                <h2>カメラ</h2>
+                <video id="camera" autoplay muted playsinline
+                    aria-label="カメラのプレビュー"></video>
+                <div class="actions">
+                    <button id="start" class="primary" type="button">カメラ開始</button>
+                    <button id="stop" type="button" disabled>カメラ停止</button>
+                </div>
+            </section>
 
-    <progress id="progress" value="0" max="10"></progress>
+            <section class="panel current-letter">
+                <h2>今つくる文字</h2>
+                <span id="target" class="target">―</span>
+                <p>認識した文字 <strong id="result">―</strong></p>
+                <p>正解をキープした時間 <strong id="streak">0.0 / 1.0 秒</strong></p>
+                <p id="message" role="status">カメラを開始してください。</p>
+                <button id="retry" type="button">もう一度やってみる</button>
+            </section>
+        </div>
 
-    <h2>お題：<span id="word"></span></h2>
-
-    <p>現在の文字：<span id="target"></span></p>
-    <p>認識した文字：<span id="result">―</span></p>
-    <p>連続正解数：<span id="streak">0</span></p>
-    <p id="message" role="status">カメラを開始してください。</p>
-
-    <video id="camera"
-        width="480"
-        autoplay
-        muted
-        playsinline
-        style="max-width: 100%; transform: scaleX(-1);">
-    </video>
-
-    <div>
-        <button id="start">カメラ開始</button>
-        <button id="stop">カメラ停止</button>
-        <button id="retry">もう一度やってみる</button>
-    </div>
-
-    <div>
-        <button id="previous">前の問題へ</button>
-        <button id="next">次の問題へ</button>
-    </div>
+        <nav aria-label="問題の移動">
+            <button id="previous" type="button" disabled>前の問題へ</button>
+            <button id="next" class="primary" type="button" disabled>次の問題へ</button>
+        </nav>
+    </main>
 
     <script type="module" src="/static/js/word-test.js"></script>
-
 </body>
 </html>
