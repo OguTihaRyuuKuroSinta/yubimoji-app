@@ -1,0 +1,273 @@
+.record-home {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #edf7fd;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.record-hero {
+  padding-block: 24px;
+  background: linear-gradient(125deg, #116295, #1475a6);
+  color: #fff;
+}
+
+.record-hero h1 {
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-weight: 800;
+}
+
+.record-hero p,
+.record-stat dd,
+.record-section-top h2,
+.record-section-top p {
+  margin: 0;
+}
+
+.record-content {
+  width: min(900px, calc(100% - 32px));
+  padding-block: 18px 40px;
+}
+
+.record-data-status {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.record-stat,
+.record-section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #164b6810;
+}
+
+.record-stat {
+  min-height: 95px;
+  height: 100%;
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.record-stat dt {
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.record-stat dd {
+  margin-top: 4px;
+  color: #12669b;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.record-stat strong {
+  font-size: clamp(1.25rem, 4vw, 1.85rem);
+  font-weight: 800;
+}
+
+.record-stat dd.record-stat-warm {
+  color: #974712;
+}
+
+.record-stat-highlight {
+  background: #fff7e9;
+  border-color: #edca8b;
+}
+
+.record-section {
+  margin-top: 20px;
+  padding: clamp(12px, 3vw, 22px);
+}
+
+.record-section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.record-section-top h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.record-legend {
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.record-legend span,
+.record-day-checked span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #247351;
+  color: #fff;
+  font-weight: 800;
+}
+
+.record-month-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-month-nav h3 {
+  min-width: 8em;
+  margin: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.btn.record-month-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #add1e6;
+  background: #eff8fd;
+  color: #16567a;
+  font-size: 1.2rem;
+}
+
+.record-month-button:disabled {
+  opacity: .45;
+}
+
+.record-month-count {
+  margin: 6px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.record-calendar-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  text-align: center;
+}
+
+.record-calendar-grid th {
+  font-size: .83rem;
+  color: var(--muted);
+}
+
+.record-calendar-grid td {
+  height: clamp(42px, 8vw, 55px);
+  vertical-align: top;
+  padding: 4px 0 2px;
+  border-radius: 7px;
+  background: #f0f7fb;
+  font-size: .82rem;
+}
+
+.record-calendar-grid td.record-empty {
+  background: transparent;
+}
+
+.record-calendar-grid td.record-today {
+  box-shadow: inset 0 0 0 2px #7cb3d3;
+  font-weight: 800;
+}
+
+.record-calendar-grid td.record-day-checked {
+  background: #e5f5eb;
+}
+
+.record-day-checked span {
+  display: grid;
+  margin: 1px auto 0;
+  width: 19px;
+  height: 19px;
+  line-height: 1;
+}
+
+.record-badge-section {
+  background: #fffaf1;
+}
+
+.record-badge-total {
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: #ffedcf;
+  color: #85400b;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.record-badge {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #ccdfe9;
+  border-radius: 13px;
+  padding: 14px 10px 12px;
+  background: #f7fbfd;
+}
+
+.record-badge-earned {
+  border-color: #e6b665;
+  background: #fff;
+}
+
+.record-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #e8f0f6;
+  font-size: 1.35rem;
+}
+
+.record-badge-earned .record-badge-icon {
+  background: #ffedcb;
+}
+
+.record-badge h3 {
+  margin: 0 0 4px;
+  font-size: .96rem;
+  font-weight: 800;
+}
+
+.record-badge-description,
+.record-badge-status {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.record-badge-description {
+  flex-grow: 1;
+}
+
+.record-badge-status {
+  margin: 3px 0 0;
+  font-weight: 700;
+}
+
+.record-badge-earned .record-badge-status {
+  color: #85400b;
+}
+
+.record-badge progress {
+  width: 100%;
+  max-width: 135px;
+  height: 9px;
+  accent-color: #12669b;
+}
