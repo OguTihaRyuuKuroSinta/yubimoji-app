@@ -207,67 +207,370 @@
   font-weight: 750;
 }
 
-.record-badge {
-  height: 100%;
+.record-data-status:not([hidden]) {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  text-align: center;
-  border: 1px solid #ccdfe9;
-  border-radius: 13px;
-  padding: 14px 10px 12px;
-  background: #f7fbfd;
+  gap: 8px 12px;
 }
 
-.record-badge-earned {
-  border-color: #e6b665;
+.btn.record-replay {
+  border-radius: 999px;
+  border: 1px solid #a9d2e8;
+  color: #125b88;
   background: #fff;
+  min-height: 36px;
 }
 
-.record-badge-icon {
+.record-hero {
+  background: radial-gradient(circle at 87% 8%, #ffffff2e 0 40px, transparent 42px),
+              linear-gradient(120deg, #116295, #1485b0);
+}
+
+.record-content {
+  width: min(1020px, calc(100% - 32px));
+}
+
+.record-stat {
+  border-top: 4px solid #5cadd2;
+}
+
+.record-stat-highlight {
+  border-top-color: #d78a2a;
+}
+
+.record-calendar-grid .record-day-checked {
+  background: transparent;
+  padding: 0;
+}
+
+.record-calendar-grid td.record-today:not(:has(button)) {
+  box-shadow: inset 0 0 0 2px #7cb3d3;
+}
+
+.record-calendar-grid td.record-today:has(button) {
+  box-shadow: none;
+}
+
+.record-calendar-day {
   display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: #e8f0f6;
-  font-size: 1.35rem;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-height: clamp(42px, 8vw, 55px);
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  color: inherit;
+  font: inherit;
+  transition: border-color .18s, transform .18s;
 }
 
-.record-badge-earned .record-badge-icon {
-  background: #ffedcb;
+.record-calendar-day:hover,
+.record-calendar-day[aria-pressed="true"] {
+  border-color: #1469a2;
 }
 
-.record-badge h3 {
-  margin: 0 0 4px;
-  font-size: .96rem;
+.record-calendar-day[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px #1469a2;
+}
+
+.record-calendar-day span {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  font-size: .76rem;
+}
+
+.record-intensity-1 { background: #e8f8ef; color: #174735; }
+.record-intensity-2 { background: #c4ebd4; color: #104432; }
+.record-intensity-3 { background: #338060; color: #fff; }
+.record-intensity-3 span { background: #fff; color: #185238; }
+
+.record-time-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.record-time-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.record-time-legend span {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid #6d9b85;
+}
+
+.record-day-detail {
+  margin-top: 12px;
+  padding: 9px 12px;
+  background: #edf7fd;
+  border-left: 4px solid #1d84b5;
+  border-radius: 7px;
+}
+
+.record-day-detail p {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.record-day-detail.is-new {
+  animation: record-reveal .22s ease-out;
+}
+
+.record-badge-section {
+  background: linear-gradient(160deg, #fff9ec, #f1f9ff 75%);
+}
+
+.record-collection {
+  height: 100%;
+  padding: clamp(11px, 3vw, 17px);
+  background: #fff;
+  border: 1px solid #c4dfed;
+  border-radius: 14px;
+}
+
+.record-collection-main {
+  border-color: #87bedb;
+  background: linear-gradient(125deg, #fff, #eef8ff);
+}
+
+.record-collection h3 {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  font-size: 1.06rem;
   font-weight: 800;
 }
 
-.record-badge-description,
-.record-badge-status {
-  margin: 0 0 8px;
+.record-collection h3 span {
+  color: #12669b;
+}
+
+.record-medal-list {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 9px;
+}
+
+.record-medal-slot {
+  position: relative;
+  width: 66px;
+}
+
+.record-medal-button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 72px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  padding: 4px 0;
+  font: 700 .75rem/1.25 "Yu Gothic", Meiryo, sans-serif;
+}
+
+.record-medal-button:hover .record-medal,
+.record-medal-button:focus-visible .record-medal {
+  transform: translateY(-3px);
+}
+
+.record-medal {
+  --medal-light: #fff;
+  --medal-base: #dce7ef;
+  --medal-edge: #728fa6;
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 54px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px double var(--medal-edge);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--medal-light), var(--medal-base) 73%, var(--medal-light));
+  color: #143c54;
+  box-shadow: inset 0 2px 1px #ffffffa0, 0 3px 5px #193a4b30;
+  transition: transform .18s ease-out;
+  font-size: 1.22rem;
+  line-height: 1;
+}
+
+.record-medal small {
+  margin-top: 2px;
+  font-size: .65em;
+  font-weight: 800;
+}
+
+.record-tier-bronze { --medal-light: #ffe2c5; --medal-base: #d68f61; --medal-edge: #8e4c25; color: #4f2212; }
+.record-tier-silver { --medal-light: #fff; --medal-base: #b7c8d4; --medal-edge: #657f97; }
+.record-tier-gold { --medal-light: #fff5a7; --medal-base: #ffc252; --medal-edge: #a55b0d; color: #563006; }
+.record-tier-diamond { --medal-light: #f4ffff; --medal-base: #73d9e9; --medal-edge: #266d96; }
+.record-tier-diamond::before {
+  content: "✦";
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  font-size: .65em;
+  color: #fff;
+  text-shadow: 0 0 3px #147ba2;
+}
+
+.record-medal-perfect {
+  border-width: 4px;
+  box-shadow: inset 0 0 0 2px #fff1b4, 0 0 0 1px var(--medal-edge), 0 3px 7px #8d4d2150;
+}
+
+.record-medal-perfect .record-medal-symbol::before { content: "❬"; }
+.record-medal-perfect .record-medal-symbol::after { content: "❭"; }
+.record-medal-locked .record-medal { filter: grayscale(.85); opacity: .46; box-shadow: none; }
+.record-medal-locked .record-medal-button { color: #4b6172; }
+
+.record-medal-tip {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 135px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #17364d;
+  color: #fff;
+  font-size: .74rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.record-medal-slot[data-open="true"] .record-medal-tip,
+.record-medal-button:focus-visible + .record-medal-tip {
+  display: block;
+}
+
+@media (hover: hover) {
+  .record-medal-slot:hover .record-medal-tip {
+    display: block;
+  }
+}
+
+.record-collection progress {
+  width: 100%;
+  max-width: 450px;
+  accent-color: #12669b;
+}
+
+.record-kana-details {
+  margin-top: 8px;
   color: var(--muted);
-  font-size: .82rem;
+  font-size: .88rem;
 }
 
-.record-badge-description {
-  flex-grow: 1;
-}
-
-.record-badge-status {
-  margin: 3px 0 0;
+.record-kana-details summary {
+  cursor: pointer;
+  color: #155d88;
   font-weight: 700;
 }
 
-.record-badge-earned .record-badge-status {
-  color: #85400b;
+.record-kana-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.record-badge progress {
-  width: 100%;
-  max-width: 135px;
-  height: 9px;
-  accent-color: #12669b;
+.record-celebration {
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px 16px;
+  border: 2px solid #d99b35;
+  border-radius: 20px;
+  color: var(--ink);
+  background: linear-gradient(130deg, #fff3d5, #fff 48%, #e3f8ff);
+  text-align: center;
+  box-shadow: 0 15px 55px #152b4760;
+}
+
+.record-celebration::backdrop { background: #1028419c; }
+
+.record-celebration h2 {
+  color: #854509;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.record-celebration .record-medal {
+  width: 115px;
+  margin: 12px auto;
+  font-size: 2.3rem;
+  animation: record-celebrate .4s ease-out;
+}
+
+.record-shiny::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(110deg, transparent 33%, #ffffffb0 48%, transparent 62%);
+  transform: translateX(120%);
+  animation: record-shine .95s .2s ease-out both;
+}
+
+.record-celebration-name {
+  margin: 0;
+  color: #845017;
+  font-size: 1.17rem;
+  font-weight: 800;
+}
+
+.record-celebration-count { color: var(--muted); }
+
+.btn.record-celebration-next {
+  color: #fff;
+  background: #a7440b;
+}
+
+.record-celebration .btn { min-height: 44px; }
+
+@keyframes record-reveal {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes record-celebrate {
+  0% { opacity: 0; scale: .65; }
+  70% { opacity: 1; scale: 1.08; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes record-shine {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-content *,
+  .record-celebration *,
+  .record-celebration *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
