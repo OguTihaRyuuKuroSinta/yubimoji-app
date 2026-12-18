@@ -1,65 +1,82 @@
--- 1. アプリ専用データベースの作成と選択
-CREATE DATABASE IF NOT EXISTS yubimoji_app
-  DEFAULT CHARACTER SET utf8mb4
-  DEFAULT COLLATE utf8mb4_unicode_ci;
-
 USE yubimoji_app;
 
--- 2. ユーザー管理テーブル (users)
-CREATE TABLE IF NOT EXISTS users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(50) NOT NULL UNIQUE COMMENT 'ログインID',
-  password_hash VARCHAR(255) NOT NULL COMMENT 'ハッシュ化パスワード',
-  nickname VARCHAR(50) NOT NULL COMMENT '表示名',
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 2. ユーザーテーブル（連続ログイン日数を管理）
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    current_streak INT DEFAULT 0 COMMENT '現在の連続ログイン日数',
+    max_streak INT DEFAULT 0 COMMENT '最長連続ログイン日数',
+    last_login_date DATE COMMENT '最終ログイン日',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
--- 3. 単語・文字マスタテーブル (words)
-CREATE TABLE IF NOT EXISTS words (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  character_text VARCHAR(20) NOT NULL COMMENT '文字・単語（例：あ、い、ありがとう）',
-  reading VARCHAR(50) NOT NULL COMMENT '読み仮名',
-  category ENUM('gojuon', 'dakuten', 'handakuten', 'word') NOT NULL DEFAULT 'gojuon' COMMENT '分類',
-  row_group VARCHAR(20) DEFAULT NULL COMMENT '行区分（あ行、か行など）',
-  hand_image_url VARCHAR(255) DEFAULT NULL COMMENT 'お手本画像パス',
-  description TEXT DEFAULT NULL COMMENT '指の形・動きの解説',
-  display_order INT NOT NULL DEFAULT 0 COMMENT '表示順'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 3. 五十音マスターテーブル
+CREATE TABLE gojuon (
+    gojuon_id INT AUTO_INCREMENT PRIMARY KEY,
+    character_name VARCHAR(10) NOT NULL UNIQUE COMMENT 'ひらがな1文字（例: あ）',
+    -- row_group VARCHAR(20) NOT NULL COMMENT '行グループ（例: あ行, か行）',
+    -- model_label VARCHAR(50) COMMENT 'AIモデル予測ラベルとの対応用',
+    description TEXT COMMENT '指文字の形の説明・コツ',
+    image_url VARCHAR(255) COMMENT '見本画像パス'
+);
 
--- 4. 学習進捗テーブル (learning_progress)
-CREATE TABLE IF NOT EXISTS learning_progress (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  word_id INT NOT NULL,
-  status ENUM('unlearned', 'practicing', 'mastered') NOT NULL DEFAULT 'unlearned' COMMENT '習得状況',
-  practice_count INT NOT NULL DEFAULT 0 COMMENT '練習回数',
-  last_practiced_at DATETIME DEFAULT NULL COMMENT '最終練習日時',
-  UNIQUE KEY uq_user_word (user_id, word_id),
-  CONSTRAINT fk_progress_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-  CONSTRAINT fk_progress_word FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 4. 単語マスターテーブル（ひらがなのみ・ジャンルや難易度なし）
+CREATE TABLE words (
+    word_id INT AUTO_INCREMENT PRIMARY KEY,
+    word_text VARCHAR(50) NOT NULL UNIQUE COMMENT 'ひらがなの単語（例: ありがとう）'
+);
 
--- 5. テスト結果履歴テーブル (test_results)
-CREATE TABLE IF NOT EXISTS test_results (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  test_mode ENUM('practice_test', 'time_attack', 'category_test') NOT NULL DEFAULT 'practice_test' COMMENT 'テスト種別',
-  score INT NOT NULL DEFAULT 0 COMMENT '正解数・スコア',
-  total_questions INT NOT NULL DEFAULT 0 COMMENT '総問題数',
-  duration_seconds INT DEFAULT NULL COMMENT '所要時間（秒）',
-  taken_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '受験日時',
-  CONSTRAINT fk_test_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 5. 五十音の学習記録・正答数テーブル
+CREATE TABLE gojuon_records (
+    record_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    gojuon_id INT NOT NULL,
+    correct_count INT DEFAULT 0 COMMENT '累計正答数',
+    attempt_count INT DEFAULT 0 COMMENT '累計挑戦回数',
+    is_mastered BOOLEAN DEFAULT FALSE COMMENT '習得済みフラグ',
+    last_practiced_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_user_gojuon (user_id, gojuon_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (gojuon_id) REFERENCES gojuon(gojuon_id) ON DELETE CASCADE
+);
 
--- 6. 獲得バッジテーブル (user_badges)
-CREATE TABLE IF NOT EXISTS user_badges (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  badge_code VARCHAR(50) NOT NULL COMMENT 'バッジ識別コード（例：FIRST_LOGIN, MASTER_AGYO）',
-  earned_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '獲得日時',
-  UNIQUE KEY uq_user_badge (user_id, badge_code),
-  CONSTRAINT fk_badge_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- 6. 単語の学習記録・正答数テーブル
+CREATE TABLE word_records (
+    record_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    word_id INT NOT NULL,
+    correct_count INT DEFAULT 0 COMMENT '累計正答数',
+    attempt_count INT DEFAULT 0 COMMENT '累計挑戦回数',
+    is_mastered BOOLEAN DEFAULT FALSE COMMENT '習得済みフラグ',
+    last_practiced_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_user_word (user_id, word_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (word_id) REFERENCES words(word_id) ON DELETE CASCADE
+);
 
--- 作成結果の確認
+-- 7. 日別ログイン・学習記録（月ごとカレンダー＆今週のログイン記録用）
+CREATE TABLE daily_logs (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    activity_date DATE NOT NULL COMMENT 'ログイン・学習した日付（YYYY-MM-DD）',
+    correct_count INT DEFAULT 0 COMMENT 'その日の合計正答数',
+    study_count INT DEFAULT 0 COMMENT 'その日の合計挑戦回数',
+    UNIQUE KEY unique_user_date (user_id, activity_date),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- 8. 獲得バッジテーブル
+CREATE TABLE user_badges (
+    badge_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    badge_code VARCHAR(50) NOT NULL COMMENT 'バッジ識別子（例: streak_7, gojuon_all）',
+    badge_name VARCHAR(100) NOT NULL COMMENT 'バッジ表示名',
+    earned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_user_badge (user_id, badge_code),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- 作成確認
 SHOW TABLES;
