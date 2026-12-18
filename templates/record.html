@@ -26,7 +26,10 @@
     </div>
 
     <div class="site-container record-content">
-      <p id="record-data-status" class="record-data-status" hidden>表示例・仮データ</p>
+      <div id="record-data-status" class="record-data-status" hidden>
+        <span>表示例・仮データ</span>
+        <button id="record-replay" type="button" class="btn btn-sm record-replay">お祝い表示を試す</button>
+      </div>
       <section aria-labelledby="record-summary-title">
         <h2 id="record-summary-title" class="visually-hidden">記録のまとめ</h2>
         <dl class="row g-2 g-sm-3 mb-0">
@@ -60,7 +63,7 @@
       <section class="record-section record-calendar" aria-labelledby="record-calendar-title">
         <div class="record-section-top">
           <h2 id="record-calendar-title">学習カレンダー</h2>
-          <span class="record-legend"><span aria-hidden="true">✓</span> 練習・テストをした日</span>
+          <span class="record-legend">✓ 練習・テストをした日</span>
         </div>
         <div class="record-month-nav">
           <button type="button" class="btn record-month-button" id="record-prev" aria-label="前の月">‹</button>
@@ -77,6 +80,12 @@
           </thead>
           <tbody id="record-calendar-days"></tbody>
         </table>
+        <ul class="record-time-legend" aria-label="学習時間の色分け">
+          <li><span class="record-intensity-1" aria-hidden="true"></span>10分未満</li>
+          <li><span class="record-intensity-2" aria-hidden="true"></span>10〜29分</li>
+          <li><span class="record-intensity-3" aria-hidden="true"></span>30分以上</li>
+        </ul>
+        <div id="record-day-detail" class="record-day-detail" role="status" hidden></div>
       </section>
 
       <section class="record-section record-badge-section" aria-labelledby="record-badges-title">
@@ -90,5 +99,16 @@
       <noscript><p>学習記録を表示するにはJavaScriptが必要です。</p></noscript>
     </div>
   </main>
+  <dialog id="record-celebration" class="record-celebration" aria-labelledby="record-celebration-title" aria-describedby="record-celebration-condition">
+    <h2 id="record-celebration-title">おめでとう！</h2>
+    <div id="record-celebration-medal"></div>
+    <p id="record-celebration-name" class="record-celebration-name"></p>
+    <p id="record-celebration-condition"></p>
+    <p id="record-celebration-count" class="record-celebration-count"></p>
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+      <button type="button" id="record-celebration-close" class="btn btn-outline-secondary">閉じる</button>
+      <button type="button" id="record-celebration-next" class="btn record-celebration-next">次へ</button>
+    </div>
+  </dialog>
 </body>
 </html>
