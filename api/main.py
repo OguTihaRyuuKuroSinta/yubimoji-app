@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "ml" / "yubimoji_model.pkl"
 
 # 判定に必要な信頼度
-CONFIDENCE_THRESHOLD = 70.0
+CONFIDENCE_THRESHOLD = 30.0
 
 logger = logging.getLogger(__name__)
 
