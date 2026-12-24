@@ -11,12 +11,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 from api.camera_routes import router as camera_router
 from api.camera_routes import serve_file
-from fastapi.responses import RedirectResponse
+from api.auth_routes import install_auth
 
 
 app = FastAPI(title="指文字判定API")
 
-# プロジェクトのルfrom fastapi.responses import RedirectResponseートディレクトリ
+# プロジェクトのルートディレクトリ
 ROOT = Path(__file__).resolve().parent.parent
 
 # 学習済みモデルのパス
@@ -36,6 +36,7 @@ app.mount(
 
 # カメラ関連のルーターを登録
 app.include_router(camera_router)
+install_auth(app)
 
 # ホームと各画面を配信
 @app.get("/", include_in_schema=False)
@@ -125,7 +126,7 @@ def preprocess_landmarks(
 
     coords = [
         [
-            lm.x - base_x,
+            -(lm.x - base_x),
             lm.y - base_y,
             lm.z - base_z
         ]
@@ -254,19 +255,4 @@ def predict(request: PredictRequest):
         status=status,
         predicted=predicted,
         confidence=confidence
-    )
-
-# 新規登録処理（仮実装）
-@app.post("/register", include_in_schema=False)
-def register_user():
-
-    # TODO: 入力内容の検証
-    # TODO: ユーザー名の重複チェック
-    # TODO: パスワードのハッシュ化
-    # TODO: MySQLへのユーザー情報の登録
-    # TODO: ログインセッションの作成
-
-    return RedirectResponse(
-        url="/",
-        status_code=303
     )

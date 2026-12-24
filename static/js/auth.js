@@ -182,7 +182,7 @@ if (registerForm) {
 
 
     // 入力されるたびにチェック
-    username.addEventListener("input", validateForm);
+    registerForm.addEventListener("input", validateForm);
 
     password.addEventListener("input", validateForm);
 
@@ -215,4 +215,19 @@ if (registerForm) {
     // 初期状態
     validateForm();
 
+}
+
+const errors = new Map([
+    ["schema", "ユーザー名の重複禁止設定が必要です。DB担当者に確認してください。"],
+    ["taken", "このユーザー名は既に使われています。"],
+    ["invalid", "ユーザー名またはパスワードが違います。"],
+    ["name", "ユーザー名を1～50文字で入力してください。"],
+    ["password", "半角英字と数字を含む8文字以上で、確認欄にも同じ値を入力してください。"],
+    ["db", "DB処理に失敗しました。接続設定とテーブル定義を確認してください。"]
+]);
+const notice = document.querySelector("#auth-error");
+const detail = errors.get(new URLSearchParams(location.search).get("error"));
+if (notice && detail) {
+    notice.textContent = detail;
+    notice.hidden = false;
 }

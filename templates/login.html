@@ -50,6 +50,7 @@
             <div class="auth-content">
 
                 <h2 class="auth-title">ログイン</h2>
+                <p id="auth-error" class="password-message is-invalid" role="alert" hidden></p>
 
                 <form action="/login" method="post" class="auth-form">
 
@@ -60,7 +61,7 @@
                         <input
                             type="text"
                             id="username"
-                            name="username"
+                            name="username" maxlength="50"
                             placeholder="ユーザー名を入力"
                             autocomplete="username"
                             required

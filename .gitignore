@@ -224,3 +224,7 @@ hand_landmarker.task
 
 # settings.json（人によって内容が違うため共有しない）
 .vscode/settings.json
+# DB接続情報・秘密鍵
+.env
+.env.*
+!.env.example
