@@ -11,18 +11,19 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 from api.camera_routes import router as camera_router
 from api.camera_routes import serve_file
+from fastapi.responses import RedirectResponse
 
 
 app = FastAPI(title="指文字判定API")
 
-# プロジェクトのルートディレクトリ
+# プロジェクトのルfrom fastapi.responses import RedirectResponseートディレクトリ
 ROOT = Path(__file__).resolve().parent.parent
 
 # 学習済みモデルのパス
 MODEL_PATH = ROOT / "ml" / "yubimoji_model.pkl"
 
 # 判定に必要な信頼度
-CONFIDENCE_THRESHOLD = 70.0
+CONFIDENCE_THRESHOLD = 30.0
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,12 @@ def records():
 def login_page():
     return serve_file("templates/login.html", "text/html")
 
+@app.get("/register", include_in_schema=False)
+def register_page():
+    return serve_file(
+        "templates/register.html",
+        "text/html"
+    )
 
 # 手の1点分の座標
 class Landmark(BaseModel):
@@ -247,4 +254,19 @@ def predict(request: PredictRequest):
         status=status,
         predicted=predicted,
         confidence=confidence
+    )
+
+# 新規登録処理（仮実装）
+@app.post("/register", include_in_schema=False)
+def register_user():
+
+    # TODO: 入力内容の検証
+    # TODO: ユーザー名の重複チェック
+    # TODO: パスワードのハッシュ化
+    # TODO: MySQLへのユーザー情報の登録
+    # TODO: ログインセッションの作成
+
+    return RedirectResponse(
+        url="/",
+        status_code=303
     )

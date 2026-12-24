@@ -1,183 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>1文字カメラ練習｜ミエる指文字らーにんぐ</title>
 
-  <meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/practice.css">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+    <style>
+        .camera-practice {
+            width: min(640px, calc(100% - 32px));
+            padding-block: 20px 32px;
+        }
 
-  <title>指文字 座標通信テスト</title>
+        .camera-practice .btn {
+            min-height: 44px;
+        }
 
-  <style>
+        .camera-practice-head,
+        .camera-letter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 12px;
+        }
 
-    body {
-      font-family: system-ui, sans-serif;
-      background: #f4f6f8;
-      color: #172334;
-      margin: 0;
-    }
+        .camera-letter-nav {
+            margin-bottom: 12px;
+        }
 
-    main {
-      max-width: 760px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
+        .camera-target {
+            display: grid;
+            justify-items: center;
+            gap: 4px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #edf7fd;
+            text-align: center;
+        }
 
-    section {
-      background: white;
-      padding: 18px;
-      margin: 12px 0;
-      border: 1px solid #dce2e8;
-      border-radius: 12px;
-    }
+        .camera-target strong {
+            color: var(--blue);
+            font-size: clamp(3.5rem, 14vw, 5rem);
+            line-height: 1.15;
+        }
 
-    video {
-      width: 100%;
-      max-height: 380px;
-      aspect-ratio: 4/3;
-      background: #172334;
-      object-fit: contain;
-      transform: scaleX(-1);
-      border-radius: 8px;
-    }
+        .camera-target.is-correct {
+            background: #e4f5ec;
+        }
 
-    button, select {
-      font: inherit;
-      padding: 8px 12px;
-      margin: 4px 4px 4px 0;
-    }
+        .camera-target.is-correct strong {
+            color: #237653;
+            animation: kana-hop 340ms ease-out;
+        }
 
-    pre {
-      overflow: auto;
-      max-height: 240px;
-      background: #eff3f6;
-      padding: 12px;
-      border-radius: 6px;
-    }
+        @keyframes kana-hop {
+            50% {
+                transform: translateY(-7px) rotate(-7deg) scale(1.08);
+            }
+        }
 
-    #result {
-      font-weight: bold;
-      font-size: 1.4rem;
-    }
+        .camera-preview {
+            position: relative;
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #173047;
+            color: #fff;
+        }
 
-    .note {
-      color: #79510c;
-      background: #fff4d6;
-      padding: 12px;
-      border-radius: 6px;
-    }
+        .camera-preview video {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: scaleX(-1);
+        }
 
-  </style>
+        #camera-placeholder {
+            position: relative;
+            z-index: 1;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #173047;
+        }
 
+        .camera-result {
+            padding: 12px;
+            border-radius: 12px;
+            background: #edf7fd;
+        }
+
+        .camera-result[data-tone="success"] {
+            background: #e4f5ec;
+            color: #205f42;
+        }
+
+        .camera-result[data-tone="pending"] {
+            background: #fff3d8;
+            color: #69450b;
+        }
+
+        .camera-result[data-tone="error"] {
+            background: #fff0ea;
+            color: #873c24;
+        }
+
+        .camera-confidence {
+            margin-inline-start: 8px;
+            font-size: .875rem;
+        }
+
+        .camera-practice [hidden] {
+            display: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .camera-target.is-correct strong {
+                animation: none;
+            }
+        }
+    </style>
+
+    <script type="module" src="/static/js/camera.js"></script>
 </head>
 
 <body>
+    <header class="site-header">
+        <div class="site-container header-inner">
+            <a class="brand" href="/">ミエる指文字らーにんぐ</a>
+            <a class="btn practice-home-link" href="/">ホームへ戻る</a>
+        </div>
+    </header>
 
-  <main>
+    <main>
+        <section class="practice-hero" aria-labelledby="page-title">
+            <div class="site-container camera-practice-head">
+                <div>
+                    <h1 id="page-title">1文字カメラ練習</h1>
+                    <p>お題の指文字を作って、手の形を確かめよう。</p>
+                </div>
 
-    <h1>指文字 座標通信テスト</h1>
+                <a id="back-to-practice" class="btn practice-home-link" href="/practice">
+                    ‹ 五十音の練習へ戻る
+                </a>
+            </div>
+        </section>
 
-    <p class="note">
-      学習済みモデルとの連携テストです。
-      信頼度70%未満は「判定できない」と表示します。
-    </p>
+        <div class="site-container practice-content camera-practice">
+            <section class="practice-panel" aria-label="指文字のカメラ練習">
+                <nav class="camera-letter-nav" aria-label="練習する文字を切り替える">
+                    <button id="previous-letter" class="btn btn-outline-primary"
+                        type="button" disabled>
+                        ‹ 前の文字
+                    </button>
 
-    <section>
-<a class="records-link" href="/record">学習記録を詳しく見る <span aria-hidden="true">›</span></a>
-      <label for="target">練習する文字</label>
+                    <button id="next-letter" class="btn btn-outline-primary"
+                        type="button" disabled>
+                        次の文字 ›
+                    </button>
+                </nav>
 
-      <select id="target">
-        <option>あ</option>
-        <option>い</option>
-        <option>う</option>
-        <option>え</option>
-        <option>お</option>
-      </select>
+                <div id="target-card" class="camera-target mb-3">
+                    <span>今つくる文字</span>
+                    <strong id="target">―</strong>
+                </div>
 
-      <a id="back-to-practice" href="/practice">五十音の練習へ戻る</a>
+                <div class="camera-preview">
+                    <video id="camera" autoplay muted playsinline
+                        aria-label="カメラの映像" hidden></video>
 
-      <script>
-        const practiceTarget = document.getElementById("target");
-        const backToPractice = document.getElementById("back-to-practice");
-        const selectedCharacter = new URLSearchParams(window.location.search).get("target");
-        const availableCharacters = Array.from(practiceTarget.options, option => option.value);
+                    <span id="camera-placeholder">カメラ停止中</span>
+                </div>
 
-        if (availableCharacters.includes(selectedCharacter)) {
-          practiceTarget.value = selectedCharacter;
-        }
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button id="start" class="btn btn-primary" type="button" disabled>
+                        カメラ開始
+                    </button>
 
-        function updateBackLink() {
-          backToPractice.href = `/practice?target=${encodeURIComponent(practiceTarget.value)}`;
-        }
+                    <button id="stop" class="btn btn-outline-primary" type="button" disabled>
+                        カメラ停止
+                    </button>
+                </div>
 
-        practiceTarget.addEventListener("change", updateBackLink);
-        updateBackLink();
-      </script>
+                <div id="result-panel" class="camera-result mt-3">
+                    <p class="mb-1">
+                        認識候補 <strong id="result">―</strong>
+                        <span id="confidence" class="camera-confidence"></span>
+                    </p>
 
-      <button id="start">
-        カメラ開始
-      </button>
+                    <p id="message" class="mb-0" role="status">
+                        カメラを開始してください。
+                    </p>
+                </div>
 
-      <button id="stop" disabled>
-        停止
-      </button>
-
-      <p id="message" role="status">
-        カメラ開始を押してください。
-      </p>
-
-      <video
-        id="camera"
-        autoplay
-        playsinline
-        muted
-      ></video>
-
-      <canvas id="frame" hidden></canvas>
-
-    </section>
-
-    <section>
-
-      <p>
-        検出座標数：
-        <strong id="count">0</strong> / 21 点
-      </p>
-
-      <p>
-        APIの判定：
-        <span id="result" aria-live="polite">
-          —
-        </span>
-      </p>
-
-      <h2>FastAPIからの返信</h2>
-
-      <pre id="response">—</pre>
-
-      <details>
-
-        <summary>
-          送信した座標を見る
-        </summary>
-
-        <pre id="coordinates">null</pre>
-
-      </details>
-
-    </section>
-
-  </main>
-
-  <script
-    type="module"
-    src="/static/js/camera.js"
-  ></script>
-
+                <noscript>
+                    <p class="mt-3 mb-0">カメラ練習にはJavaScriptが必要です。</p>
+                </noscript>
+            </section>
+        </div>
+    </main>
 </body>
-
 </html>
