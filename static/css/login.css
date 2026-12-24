@@ -1,0 +1,401 @@
+/* 共通設定 */
+:root {
+    --ink: #153047;
+    --blue: #12669b;
+    --blue-dark: #0c507e;
+    --blue-light: #eef7fc;
+    --muted: #718096;
+    --line: #d2e4ee;
+    --success: #238653;
+    --error: #c43b3b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    background: #fff;
+    color: var(--ink);
+}
+
+input, button { font: inherit; }
+
+/* 全体のレイアウト */
+.auth-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 20px;
+    gap: 28px;
+    background:
+        radial-gradient(circle at top left, #e1f3ff, transparent 35%),
+        radial-gradient(circle at bottom right, #e8f5ff, transparent 35%),
+        #fff;
+}
+
+/* ロゴ全体 */
+.welcome-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    animation: fade-up 0.6s ease both;
+}
+
+/* 指文字の画像 */
+/* 指文字の画像 */
+.welcome-logo {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    container-type: inline-size;
+}
+
+/* 指文字共通 */
+.finger {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 元画像の大きさを統一 */
+.finger img {
+    display: block;
+    width: 100cqw;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* よ */
+.finger-yo {
+    width: 29%;
+}
+
+/* う */
+.finger-u {
+    width: 23%;
+}
+
+.finger-u img {
+    transform: translateX(-29%);
+}
+
+/* こ */
+.finger-ko {
+    width: 23%;
+}
+
+.finger-ko img {
+    transform: translateX(-52%);
+}
+
+/* そ */
+.finger-so {
+    width: 25%;
+}
+
+.finger-so img {
+    transform: translateX(-75%);
+}
+
+/* ホバーアニメーション */
+@media (hover: hover) {
+    .finger:hover {
+        transform: translateY(-15px);
+    }
+}
+
+/* サイト名 */
+.site-name {
+    margin: 10px 0 0;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+/* ログインカード */
+.auth-section {
+    width: 100%;
+    max-width: 500px;
+    padding: 32px 40px;
+    background: #fff;
+    border: 1px solid #e0edf5;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(18, 102, 155, 0.09);
+}
+
+.auth-content {
+    width: 100%;
+    animation: fade-up 0.6s 0.1s ease both;
+}
+
+.auth-title {
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.auth-title::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: var(--blue);
+}
+
+/* 入力フォーム */
+.auth-form,
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form { gap: 18px; }
+.form-group { gap: 8px; }
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #8493a2;
+    font-size: 0.85rem;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(18, 102, 155, 0.09);
+}
+
+/* パスワード表示切り替え */
+.password-wrapper { position: relative; }
+.password-wrapper input { padding-right: 80px; }
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-toggle:hover { background: var(--blue-light); }
+
+/* パスワードの入力条件 */
+.password-rules {
+    display: grid;
+    gap: 5px;
+    margin: 4px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f5f9fc;
+    list-style: none;
+    font-size: 0.78rem;
+}
+
+.password-rules li {
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.password-rules li::before {
+    content: "○";
+    display: inline-block;
+    width: 20px;
+}
+
+.password-rules li.is-valid {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.password-rules li.is-valid::before { content: "✓"; }
+
+.password-message {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.password-message.is-valid { color: var(--success); }
+.password-message.is-invalid { color: var(--error); }
+
+/* ボタン共通設定 */
+.primary-button,
+.guest-button {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 10px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+/* ログイン・登録ボタン */
+.primary-button {
+    margin-top: 4px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(18, 102, 155, 0.15);
+}
+
+.primary-button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(18, 102, 155, 0.2);
+}
+
+.primary-button:active { transform: translateY(0); }
+
+.primary-button:disabled {
+    background: #a7bdcb;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 画面切り替えリンク */
+.auth-link {
+    margin: 18px 0 0;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.auth-link a {
+    color: var(--blue);
+    font-weight: 800;
+    text-underline-offset: 4px;
+}
+
+.auth-link a:hover { color: var(--blue-dark); }
+
+/* 区切り線 */
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0 18px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+/* ゲスト利用ボタン */
+.guest-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 38px;
+    border: 1.5px solid var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+
+.guest-button span {
+    position: absolute;
+    right: 18px;
+    font-size: 1.6rem;
+    transition: transform 0.2s;
+}
+
+.guest-button:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+}
+
+.guest-button:hover span { transform: translateX(4px); }
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #75bce5;
+    outline-offset: 4px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    .auth-layout { padding: 28px 16px; gap: 20px; }
+    .welcome-logo { max-width: 320px; }
+    .site-name { font-size: clamp(1.2rem, 6vw, 2rem); }
+    .auth-section { padding: 28px 22px; border-radius: 18px; }
+    .auth-title { font-size: 1.4rem; }
+    .form-group input { font-size: 16px; }
+}
+
+/* ページ表示時のアニメーション */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .finger:hover { transform: none; }
+}
