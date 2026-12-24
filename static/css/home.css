@@ -1,0 +1,122 @@
+/* ヘッダー */
+.site-header {
+    position: relative;
+    z-index: 100;
+    overflow: visible;
+}
+
+/* ユーザーメニュー */
+.user-menu {
+    position: relative;
+}
+
+/* ユーザー名 */
+.user-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px 4px;
+
+    border: none;
+    background: transparent;
+    color: #153047;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.user-button:hover {
+    color: #12669b;
+}
+
+/* 下向き矢印 */
+.menu-arrow {
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(45deg);
+    transition: transform 0.25s;
+    margin-bottom: 4px;
+}
+
+.user-button[aria-expanded="true"] .menu-arrow {
+    transform: rotate(225deg);
+    margin-bottom: -4px;
+}
+
+/* ドロップダウン */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: 155px;
+    padding: 6px;
+
+    background: #fff;
+    border: 1px solid #e1eaf0;
+    border-radius: 12px;
+
+    box-shadow: 0 6px 20px rgba(21, 48, 71, 0.13);
+
+    z-index: 1000;
+    animation: dropdown-open 0.2s ease;
+}
+
+/* 非表示 */
+.user-dropdown[hidden] {
+    display: none;
+}
+
+.user-dropdown form {
+    margin: 0;
+}
+
+/* ログアウト */
+.logout-button {
+    width: 100%;
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #153047;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.logout-button:hover {
+    background: #eef7fc;
+    color: #12669b;
+}
+#user-area {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+}
+/* 上からスッと出現 */
+@keyframes dropdown-open {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
