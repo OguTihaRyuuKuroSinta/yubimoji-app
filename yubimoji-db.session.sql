@@ -1,6 +1,6 @@
 USE yubimoji_app;
 
--- 既存テーブルの削除（再作成時のエラー防止）
+-- 既存テーブルの削除（再作成時のエラー防止用）
 DROP TABLE IF EXISTS user_badges;
 DROP TABLE IF EXISTS word_records;
 DROP TABLE IF EXISTS gojuon_records;
