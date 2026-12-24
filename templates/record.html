@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学習記録 | ミエる指文字らーにんぐ</title>
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/record.css">
+  <script src="/static/js/record.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="/">ミエる指文字らーにんぐ</a>
+      <a class="btn record-home" href="/">ホームへ戻る</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="record-hero">
+      <div class="site-container">
+        <h1>学習記録</h1>
+        <p>学習した日と、達成した目標を確認しましょう。</p>
+      </div>
+    </div>
+
+    <div class="site-container record-content">
+      <div id="record-data-status" class="record-data-status" hidden>
+        <span>表示例・仮データ</span>
+        <button id="record-replay" type="button" class="btn btn-sm record-replay">お祝い表示を試す</button>
+      </div>
+      <section aria-labelledby="record-summary-title">
+        <h2 id="record-summary-title" class="visually-hidden">記録のまとめ</h2>
+        <dl class="row g-2 g-sm-3 mb-0">
+          <div class="col-6 col-md-3">
+            <div class="record-stat">
+              <dt>連続ログイン</dt>
+              <dd class="record-stat-warm"><strong id="record-streak">—</strong> 日</dd>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="record-stat">
+              <dt>累計ログイン</dt>
+              <dd><strong id="record-total-logins">—</strong> 日</dd>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="record-stat">
+              <dt>累計プレイ時間</dt>
+              <dd id="record-play-time">—</dd>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="record-stat record-stat-highlight">
+              <dt>獲得バッジ</dt>
+              <dd class="record-stat-warm"><strong id="record-badge-count">—</strong> 個</dd>
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <section class="record-section record-calendar" aria-labelledby="record-calendar-title">
+        <div class="record-section-top">
+          <h2 id="record-calendar-title">学習カレンダー</h2>
+          <span class="record-legend">✓ 練習・テストをした日</span>
+        </div>
+        <div class="record-month-nav">
+          <button type="button" class="btn record-month-button" id="record-prev" aria-label="前の月">‹</button>
+          <h3 id="record-month" aria-live="polite"></h3>
+          <button type="button" class="btn record-month-button" id="record-next" aria-label="次の月">›</button>
+        </div>
+        <p class="record-month-count" id="record-month-count"></p>
+        <table class="record-calendar-grid" aria-labelledby="record-month">
+          <thead>
+            <tr>
+              <th scope="col">月</th><th scope="col">火</th><th scope="col">水</th>
+              <th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th>
+            </tr>
+          </thead>
+          <tbody id="record-calendar-days"></tbody>
+        </table>
+        <ul class="record-time-legend" aria-label="学習時間の色分け">
+          <li><span class="record-intensity-1" aria-hidden="true"></span>10分未満</li>
+          <li><span class="record-intensity-2" aria-hidden="true"></span>10〜29分</li>
+          <li><span class="record-intensity-3" aria-hidden="true"></span>30分以上</li>
+        </ul>
+        <div id="record-day-detail" class="record-day-detail" role="status" hidden></div>
+      </section>
+
+      <section class="record-section record-badge-section" aria-labelledby="record-badges-title">
+        <div class="record-section-top">
+          <h2 id="record-badges-title">バッジ</h2>
+          <p class="record-badge-total" id="record-badge-total"></p>
+        </div>
+        <div class="row g-3" id="record-badges"></div>
+      </section>
+
+      <noscript><p>学習記録を表示するにはJavaScriptが必要です。</p></noscript>
+    </div>
+  </main>
+  <dialog id="record-celebration" class="record-celebration" aria-labelledby="record-celebration-title" aria-describedby="record-celebration-condition">
+    <h2 id="record-celebration-title">おめでとう！</h2>
+    <div id="record-celebration-medal"></div>
+    <p id="record-celebration-name" class="record-celebration-name"></p>
+    <p id="record-celebration-condition"></p>
+    <p id="record-celebration-count" class="record-celebration-count"></p>
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+      <button type="button" id="record-celebration-close" class="btn btn-outline-secondary">閉じる</button>
+      <button type="button" id="record-celebration-next" class="btn record-celebration-next">次へ</button>
+    </div>
+  </dialog>
+</body>
+</html>
