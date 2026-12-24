@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン | ミエる指文字らーにんぐ</title>
+
+    <link rel="stylesheet" href="/static/css/login.css">
+    <script src="/static/js/auth.js" defer></script>
+</head>
+
+<body>
+    <main class="auth-layout">
+
+        <!-- 指文字ロゴ -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+
+                <div class="welcome-logo"
+                     role="img"
+                     aria-label="ようこそを表す指文字">
+
+                    <div class="finger finger-yo">
+                        <img src="/static/images/welcome.webp" alt="">
+                    </div>
+
+                    <div class="finger finger-u">
+                        <img src="/static/images/welcome.webp" alt="">
+                    </div>
+
+                    <div class="finger finger-ko">
+                        <img src="/static/images/welcome.webp" alt="">
+                    </div>
+
+                    <div class="finger finger-so">
+                        <img src="/static/images/welcome.webp" alt="">
+                    </div>
+
+                </div>
+
+                <h1 class="site-name">
+                    ミエる指文字らーにんぐ
+                </h1>
+
+            </div>
+        </section>
+
+        <!-- ログインフォーム -->
+        <section class="auth-section">
+            <div class="auth-content">
+
+                <h2 class="auth-title">ログイン</h2>
+
+                <form action="/login" method="post" class="auth-form">
+
+                    <!-- ユーザー名 -->
+                    <div class="form-group">
+                        <label for="username">ユーザー名</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="ユーザー名を入力"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <!-- パスワード -->
+                    <div class="form-group">
+                        <label for="password">パスワード</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="パスワードを入力"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password-target="password"
+                                aria-label="パスワードを表示"
+                                aria-pressed="false"
+                            >
+                                表示
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        ログイン
+                    </button>
+
+                </form>
+
+                <!-- 新規登録 -->
+                <p class="auth-link">
+                    アカウントをお持ちでない方は
+                    <a href="/register">新規登録</a>
+                </p>
+
+                <div class="separator">
+                    <span>または</span>
+                </div>
+
+                <!-- ゲスト利用 -->
+                <a href="/" class="guest-button">
+                    ログインせずに練習
+                    <span aria-hidden="true">›</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

@@ -48,3 +48,6 @@ def hand_landmarker():
         "hand_landmarker.task",
         "application/octet-stream"
     )
+@router.get("/word-test", include_in_schema=False)
+def word_test():
+    return serve_file("templates/word-test.html", "text/html")
